@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
+/*create variables, hence "root", that can be altered in terms of size and color type shi*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black-space: #050505;
+  --apex-horizon: #000000;
+  --accelerate-glow: rgba(255, 255, 255, 0.15);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body{
+  background-color: var(--black-space);
+  background-image:
+    radial-gradient(white, rgba(225, 225, 225, .2) 2px, transparent 40px),
+    radial-gradient(white, rgba(225, 225, 225, .15) 1px, transparent 30px); /* layered gradients*/
+  background-size: 550px 550px, 350px 350px;
+  background-position: 0 0, 40px 60px;
+  color: white; /*makes all the text white*/
+  min-height: 100vh;/* means like 100 view point so body fills the entire screen regardless*/
+  overflow-x: hidden; /* forces animation to stay within the borders and not expand beyond the screen*/
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.black-hole-container {
+ .black-hole-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  /* CHANGE: Increased z-index. 
+    If your grid boxes don't have a z-index, 1 will put this on top.
+     If you want it behind the boxes but clickable in the gaps, use z-index: 0 */
+  z-index: 1; 
+  
+  transition: transform 0.5s ease; /* Smooth transition for the hover effect */
 }
+}
+
+.black-hole {
+  width: 200px;
+  height: 200px;
+  background: var(--apex-horizon);
+  border-radius: 50%;
+  box-shadow: 0 0 60px 20px #fff,          /* Inner glow */
+    0 0 100px 50px #4b0082,      /* Deep purple distortion */
+    0 0 140px 90px rgba(0,0,0,0.5); /* Outer shadow */
+  animation: pulse 8s infinite alternate;
+}
+
+.black-hole-link:hover .black-hole-container {
+  transform: translate(-50%, -50%) scale(1.2); /* Grows slightly when you hover anywhere near it */
+  filter: brightness(1.3);
+}
+
+.black-hole-link {
+  cursor: pointer;
+  outline: none;
+}
+
+
+@keyframes pulse {
+  from { transform: scale(1); box-shadow: 0 0 60px 20px #fff; }
+  to { transform: scale(1.1); box-shadow: 0 0 80px 40px #fff; }/*sets how big the pulse is*/
+}
+
+h1{
+  font-size: 100px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  font-family: Spacer Mono;
+}
+
